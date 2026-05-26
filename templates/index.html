@@ -1,0 +1,303 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Store</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h1>👟 Shoe Store</h1>
+        <input type="text" placeholder="Search Shoes..." class="search">
+    </nav>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Header -->
+    <header>
+        Welcome To Premium Shoe Store
+    </header>
+
+
+    <!-- Slider -->
+    <div class="slider"></div>
+
+
+    <!-- Products -->
+    <section class="products">
+
+        <!-- Card 1 -->
+        <div class="card">
+
+            <span class="sale">SALE</span>
+
+            <img src="{{ url_for('static', filename='images/shoe1.jpg') }}">
+
+            <h2>Nike Air</h2>
+
+            <p>⭐⭐⭐⭐⭐</p>
+
+            <p>$120</p>
+
+            <button>Buy Now</button>
+
+        </div>
+
+
+        <!-- Card 2 -->
+        <div class="card">
+
+            <span class="sale">NEW</span>
+
+            <img src="{{ url_for('static', filename='images/shoe2.jpg') }}">
+
+            <h2>Adidas Pro</h2>
+
+            <p>⭐⭐⭐⭐⭐</p>
+
+            <p>$150</p>
+
+            <button>Buy Now</button>
+
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="card">
+
+            <span class="sale">HOT</span>
+
+            <img src="{{ url_for('static', filename='images/shoe3.jpg') }}">
+
+            <h2>Puma X</h2>
+
+            <p>⭐⭐⭐⭐⭐</p>
+
+            <p>$180</p>
+
+            <button>Buy Now</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Shoe Store | Designed by Ayaan</p>
+    </footer>
+
+</body>
+</html>
+<!-- New Arrivals Section -->
+
+<section id="new-arrivals">
+
+    <h1 class="new-title">🔥 New Arrivals</h1>
+
+    <div class="products">
+
+        <!-- Shoe 4 -->
+
+        <div class="card">
+
+            <span class="sale">NEW</span>
+
+            <img src="{{ url_for('static', filename='images/shoe4.jpg') }}">
+
+            <h2>Jordan Max</h2>
+
+            <p>⭐⭐⭐⭐⭐</p>
+
+            <p>$220</p>
+
+            <button>Buy Now</button>
+
+        </div>
+
+
+        <!-- Shoe 5 -->
+
+        <div class="card">
+
+            <span class="sale">TRENDING</span>
+
+            <img src="{{ url_for('static', filename='images/shoe5.jpg') }}">
+
+            <h2>Nike Future</h2>
+
+            <p>⭐⭐⭐⭐⭐</p>
+
+            <p>$260</p>
+
+           <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+
+        <!-- Shoe 6 -->
+
+        <div class="card">
+
+            <span class="sale">LIMITED</span>
+
+            <img src="{{ url_for('static', filename='images/shoe6.jpg') }}">
+
+            <h2>Adidas Neo</h2>
+
+            <p>⭐⭐⭐⭐⭐</p>
+
+            <p>$300</p>
+
+            <button>Buy Now</button>
+
+        </div>
+
+    </div>
+    <li><a href="#" onclick="showContact()">Contact</a></li>
+    <!-- Contact Popup -->
+
+<div id="contact-popup" class="popup">
+
+    <div class="popup-content">
+
+        <span class="close" onclick="closeContact()">&times;</span>
+
+        <h1>📞 Contact Us</h1>
+
+        <p>📍 Hyderabad, India</p>
+
+        <p>📧 shoestore@gmail.com</p>
+
+        <p>📱 +91 8309151463 </p>
+
+        <p>🕒 Mon - Sat | 10AM - 9PM</p>
+
+        <button>Call Now</button>
+
+    </div>
+
+</div>
+<script>
+
+function showContact(){
+    document.getElementById("contact-popup").style.display = "block";
+}
+
+function closeContact(){
+    document.getElementById("contact-popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
+<input type="text" placeholder="Search Shoes..." class="search">
+<div class="cart">
+    🛒 Cart: <span id="cart-count">0</span>
+</div>
+<button onclick="addToCart()">Add To Cart</button>
+<script>
+
+let count = 0;
+
+function addToCart(){
+    count++;
+    document.getElementById("cart-count").innerHTML = count;
+}
+
+</script>
+<button onclick="darkMode()">🌙</button>
+<script>
+
+function darkMode(){
+    document.body.classList.toggle("dark");
+}
+
+</script>
+<div id="details" class="popup">
+
+    <div class="popup-content">
+
+        <span class="close" onclick="closeDetails()">&times;</span>
+
+        <h1>Nike Air Max</h1>
+
+        <p>Premium running shoe with modern comfort.</p>
+
+        <p>Price: $220</p>
+
+    </div>
+
+</div>
+<script>
+
+function showDetails(){
+    document.getElementById("details").style.display = "block";
+}
+
+function closeDetails(){
+    document.getElementById("details").style.display = "none";
+}
+
+</script>
+<video autoplay muted loop id="bg-video">
+
+    <source src="{{ url_for('static', filename='video/shoes.mp4') }}" type="video/mp4">
+
+</video>
+<div id="loader">
+    <h1>Loading...</h1>
+</div>
+<script>
+
+window.addEventListener("load", function(){
+
+    document.getElementById("loader").style.display = "none";
+
+});
+
+</script>
+<div class="social">
+
+    <a href="#">📘</a>
+    <a href="#">📸</a>
+    <a href="#">🐦</a>
+
+</div>
+<div class="dots">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<button class="checkout">Proceed To Checkout</button>
+<div class="cart">
+    🛒 Cart: <span id="cart-count">0</span>
+</div>
+<script>
+    
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
